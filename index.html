@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandar Powar | Sales Coordinator & Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* === CSS VARIABLES === */
+        :root {
+            --bg-color: #050810; 
+            --surface-color: rgba(26, 35, 58, 0.6);
+            --accent-color: #00d4ff; 
+            --text-main: #E2E8F0;
+            --text-muted: #94A3B8;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg-color); color: var(--text-main); overflow-x: hidden; line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 10; }
+
+        /* === INTERACTIVE CANVAS BACKGROUND === */
+        #bg-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; opacity: 0.6; }
+
+        h2.section-title { font-size: 2.5rem; text-align: center; margin-bottom: 3rem; position: relative; }
+        h2.section-title::after { content: ''; width: 60px; height: 4px; background: var(--accent-color); position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); box-shadow: 0 0 10px var(--accent-color); }
+
+        section { padding: 100px 0; position: relative; z-index: 5; }
+
+        /* === CUSTOM GLOW CURSOR === */
+        .cursor-dot { width: 6px; height: 6px; background: var(--accent-color); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); box-shadow: 0 0 15px 4px rgba(0, 212, 255, 0.6); transition: transform 0.1s; }
+        .cursor-outline { width: 40px; height: 40px; border: 1px solid var(--accent-color); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9998; transform: translate(-50%, -50%); transition: width 0.3s, height 0.3s, background-color 0.3s; }
+
+        /* === NAVBAR === */
+        nav { position: fixed; top: 0; width: 100%; background: rgba(5, 8, 16, 0.8); backdrop-filter: blur(10px); z-index: 1000; padding: 20px 0; border-bottom: 1px solid rgba(0, 212, 255, 0.1); }
+        nav .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--text-main); text-shadow: 0 0 10px rgba(0,212,255,0.5); }
+        .logo span { color: var(--accent-color); }
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links a { font-weight: 600; font-size: 0.9rem; transition: var(--transition); }
+        .nav-links a:hover { color: var(--accent-color); text-shadow: 0 0 10px rgba(0,212,255,0.8); }
+
+        /* === MAGNETIC BUTTONS === */
+        .btn-wrapper { display: inline-block; padding: 10px; }
+        .btn { display: inline-block; padding: 12px 30px; background: rgba(0, 212, 255, 0.1); color: var(--accent-color); border: 1px solid var(--accent-color); border-radius: 30px; font-weight: 600; transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s; backdrop-filter: blur(5px); }
+        .btn:hover { background: var(--accent-color); color: var(--bg-color); box-shadow: 0 0 20px rgba(0, 212, 255, 0.6); }
+
+        /* === HERO SECTION === */
+        #hero { height: 100vh; display: flex; align-items: center; text-align: center; }
+        .hero-content { max-width: 900px; margin: 0 auto; }
+        .hero-content h1 { font-size: 4.5rem; margin-bottom: 10px; line-height: 1.1; }
+        .hero-content h1 span { color: var(--accent-color); display: inline-block; }
+        .hero-content h3 { font-size: 1.8rem; color: var(--text-muted); font-weight: 300; margin-bottom: 20px; font-family: monospace; }
+        .hero-buttons { display: flex; gap: 10px; justify-content: center; margin-top: 30px; }
+
+        /* === FLOATING ANIMATION === */
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+
+        /* === 3D GLASSMORPHISM CARDS === */
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; perspective: 1000px; }
+        .tilt-card { background: var(--surface-color); backdrop-filter: blur(10px); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); transform-style: preserve-3d; transition: transform 0.1s ease, border-color 0.3s ease; animation: float 6s ease-in-out infinite; }
+        .tilt-card:nth-child(even) { animation-delay: 1.5s; } 
+        .tilt-card:hover { border-color: var(--accent-color); box-shadow: 0 10px 30px rgba(0, 212, 255, 0.1); z-index: 10; }
+        .tilt-card > * { transform: translateZ(30px); } 
+        .tilt-card h3 { color: var(--accent-color); margin-bottom: 10px; font-size: 1.3rem; }
+
+        /* === SKILLS SECTION === */
+        .skills-container { display: flex; flex-wrap: wrap; gap: 40px; }
+        .skills-column { flex: 1; min-width: 300px; }
+        .skills-column h3 { color: var(--accent-color); margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+        .skill-item { margin-bottom: 20px; }
+        .skill-info { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: 600; font-size: 0.95rem; }
+        .skill-bar-bg { width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; position: relative; }
+        .skill-bar-fill { height: 100%; background: var(--accent-color); width: 0; border-radius: 3px; transition: width 1.5s cubic-bezier(0.1, 0.5, 0.1, 1); box-shadow: 0 0 10px var(--accent-color); position: relative; }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+        .skill-tag { background: rgba(0, 212, 255, 0.1); border: 1px solid rgba(0, 212, 255, 0.3); padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; color: var(--text-main); }
+
+        /* === TIMELINE === */
+        .timeline { position: relative; max-width: 900px; margin: 0 auto; border-left: 2px solid rgba(0, 212, 255, 0.3); padding-left: 30px; }
+        .timeline-item { position: relative; margin-bottom: 40px; }
+        .timeline-item::before { content: ''; position: absolute; left: -37px; top: 0; width: 12px; height: 12px; background: var(--bg-color); border: 2px solid var(--accent-color); border-radius: 50%; box-shadow: 0 0 10px var(--accent-color); transition: all 0.3s; }
+        .timeline-item:hover::before { background: var(--accent-color); transform: scale(1.5); }
+        .timeline-content { background: var(--surface-color); padding: 25px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.05); transition: transform 0.3s; backdrop-filter: blur(10px); }
+        .timeline-content:hover { transform: translateX(10px); border-color: rgba(0, 212, 255, 0.5); }
+        .timeline-content h3 { color: var(--accent-color); font-size: 1.4rem; }
+        .timeline-content span { color: var(--text-muted); font-weight: 600; margin-bottom: 10px; display: block; }
+        .timeline-content li { margin-bottom: 8px; margin-left: 15px; font-size: 0.95rem; color: #cbd5e1; }
+
+        /* === FORMS === */
+        input, textarea { width: 100%; padding: 15px; background: rgba(0,0,0,0.3); color: var(--text-main); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; font-family: 'Poppins', sans-serif; transition: var(--transition); outline: none; margin-bottom: 15px; }
+        input:focus, textarea:focus { border-color: var(--accent-color); box-shadow: 0 0 15px rgba(0, 212, 255, 0.2); transform: translateY(-2px); }
+
+        /* === SCROLL REVEAL === */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        footer { text-align: center; padding: 30px; margin-top: 50px; border-top: 1px solid rgba(255,255,255,0.05); color: var(--text-muted); font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <nav>
+        <div class="container">
+            <div class="logo">Mandar<span>.</span></div>
+            <ul class="nav-links">
+                <li><a href="#hero" class="hover-target">Home</a></li>
+                <li><a href="#about" class="hover-target">About</a></li>
+                <li><a href="#skills" class="hover-target">Skills</a></li>
+                <li><a href="#experience" class="hover-target">Experience</a></li>
+                <li><a href="#education" class="hover-target">Education</a></li>
+                <li><a href="#projects" class="hover-target">Projects</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <div class="container hero-content reveal">
+            <h1 class="hover-target">Mandar <span>Powar</span></h1>
+            <h3 id="scramble-text" data-value="Sales Coordinator & Tech Innovator">Sales Coordinator & Tech Innovator</h3>
+            <p style="max-width: 700px; margin: 0 auto; color: var(--text-muted); font-size: 1.1rem;">
+                A unique hybrid professional based in Kolhapur. I combine deep expertise in B2B sales coordination, CRM management, and business operations with a growing arsenal of technical skills in web development, API integration, and digital media creation.
+            </p>
+            <div class="hero-buttons">
+                <div class="btn-wrapper"><a href="#contact" class="btn hover-target magnetic-btn">Get In Touch</a></div>
+                <div class="btn-wrapper"><a href="#projects" class="btn hover-target magnetic-btn">View My Work</a></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container reveal">
+            <h2 class="section-title">Professional Summary</h2>
+            <div class="timeline-content hover-target" style="max-width: 900px; margin: 0 auto; text-align: center;">
+                <p style="font-size: 1.05rem; line-height: 1.8;">
+                    I am highly organized and results-driven, currently managing full-cycle sales coordination at Bombay Enterprises. My day-to-day involves optimizing workflows, generating precision reporting in Tally ERP, and tracking complex leads through CRM software. 
+                    <br><br>
+                    However, I don't stop at sales. I am actively pursuing my BCA and building a robust technical foundation. Whether I am writing HTML/JS for a web application, researching custom API generation and OTP verification for web security, writing 40-page project documentations (like my recent "Raw Gym" architecture), or conceptualizing and editing digital content for YouTube, I approach every problem with an engineering mindset. 
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title reveal">Comprehensive Skillset</h2>
+            <div class="skills-container reveal">
+                
+                <div class="skills-column">
+                    <h3>Business & Operations</h3>
+                    <div class="skill-item"><div class="skill-info"><span>CRM & Odoo Software</span> <span>95%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="95%"></div></div></div>
+                    <div class="skill-item"><div class="skill-info"><span>Tally ERP</span> <span>90%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="90%"></div></div></div>
+                    <div class="skill-item"><div class="skill-info"><span>MS Excel & Sales Reporting</span> <span>95%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="95%"></div></div></div>
+                    <div class="skill-item"><div class="skill-info"><span>Client Relationship Management</span> <span>90%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="90%"></div></div></div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Negotiation</span>
+                        <span class="skill-tag">Email Marketing</span>
+                        <span class="skill-tag">Microsoft Outlook</span>
+                        <span class="skill-tag">Team Leadership</span>
+                    </div>
+                </div>
+
+                <div class="skills-column">
+                    <h3>Technology & Development</h3>
+                    <div class="skill-item"><div class="skill-info"><span>HTML & CSS</span> <span>85%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="85%"></div></div></div>
+                    <div class="skill-item"><div class="skill-info"><span>Vanilla JavaScript</span> <span>75%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="75%"></div></div></div>
+                    <div class="skill-item"><div class="skill-info"><span>C Programming</span> <span>70%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="70%"></div></div></div>
+                    <div class="skill-item"><div class="skill-info"><span>Video Editing & Digital Media</span> <span>80%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="80%"></div></div></div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">API Integration</span>
+                        <span class="skill-tag">OTP Authentication Systems</span>
+                        <span class="skill-tag">Technical Documentation</span>
+                        <span class="skill-tag">Photography Formatting</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="container">
+            <h2 class="section-title reveal">Career History</h2>
+            <div class="timeline">
+                
+                <div class="timeline-item reveal">
+                    <div class="timeline-content hover-target">
+                        <h3>Sales Coordinator</h3>
+                        <span>Bombay Enterprises | Present</span>
+                        <ul>
+                            <li>Manage high-volume daily sales coordination activities and streamline corporate workflows.</li>
+                            <li>Generate comprehensive quotations, proforma invoices, and complex sales orders utilizing Tally ERP.</li>
+                            <li>Operate CRM software to actively track leads, maintain rigorous customer follow-ups, and manage the sales pipeline.</li>
+                            <li>Compile, analyze, and distribute daily/weekly performance sales reports for executive management.</li>
+                            <li>Monitor outstanding payments and coordinate seamlessly with clients to ensure timely collections.</li>
+                            <li>Liaise with accounting and dispatch departments to guarantee smooth, error-free order processing.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-content hover-target">
+                        <h3>Sales Coordinator</h3>
+                        <span>Technomet Enterprises, Kolhapur | 2024 – 2025</span>
+                        <ul>
+                            <li>Maintained precise sales records, structured quotations, and managed proactive client follow-ups.</li>
+                            <li>Coordinated operational priorities effectively with the internal sales team.</li>
+                            <li>Implemented improvements to sales documentation processes, directly enhancing overall customer satisfaction.</li>
+                            <li>Provided critical support to team members, enabling the department to consistently achieve and exceed monthly sales targets.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="container">
+            <h2 class="section-title reveal">Education & Credentials</h2>
+            
+            <div class="card-grid reveal" style="margin-bottom: 40px;">
+                <div class="tilt-card hover-target">
+                    <h3>Bachelor of Computer Applications (BCA)</h3>
+                    <p style="color: var(--text-main);">Vivekanand College, Kolhapur</p>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;">Currently Pursuing</p>
+                </div>
+                <div class="tilt-card hover-target">
+                    <h3>HSC 12th Grade (Science Stream)</h3>
+                    <p style="color: var(--text-main);">Rajaram College, Kolhapur</p>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;">Graduated: 2022</p>
+                </div>
+                <div class="tilt-card hover-target">
+                    <h3>HSC 12th Grade</h3>
+                    <p style="color: var(--text-main);">Sou Ambubai Patil English Medium</p>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;">Graduated: 2020</p>
+                </div>
+            </div>
+
+            <h3 class="reveal" style="text-align: center; color: var(--accent-color); margin-bottom: 20px; font-size: 1.5rem;">Certifications & Training</h3>
+            <div class="card-grid reveal">
+                <div class="tilt-card hover-target" style="text-align: center; padding: 20px;"><h3>Artificial Intelligence Workshop</h3></div>
+                <div class="tilt-card hover-target" style="text-align: center; padding: 20px;"><h3>C Programming Certification</h3></div>
+                <div class="tilt-card hover-target" style="text-align: center; padding: 20px;"><h3>On Job Training (OJT)</h3></div>
+                <div class="tilt-card hover-target" style="text-align: center; padding: 20px;"><h3>MS-CIT</h3></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title reveal">Technical Projects & Digital Work</h2>
+            <div class="card-grid reveal">
+                
+                <div class="tilt-card hover-target">
+                    <h3>VKCJ OJT Web Project</h3>
+                    <p style="margin: 10px 0; color: var(--text-muted); font-size: 0.95rem;">A deployed front-end training project demonstrating my ability to structure web applications and solve coding challenges.</p>
+                    <a href="https://vkcj-ojt-project-mandar.vercel.app/" target="_blank" style="color: var(--accent-color); text-decoration: underline; font-weight: 600;">View Live Application →</a>
+                </div>
+
+                <div class="tilt-card hover-target">
+                    <h3>Raw Gym - Architecture & Docs</h3>
+                    <p style="margin: 10px 0; color: var(--text-muted); font-size: 0.95rem;">Drafted and structured a comprehensive 40-page technical documentation manual mapping out the features and architecture for a gym management application.</p>
+                </div>
+
+                <div class="tilt-card hover-target">
+                    <h3>Web Auth & API Exploration</h3>
+                    <p style="margin: 10px 0; color: var(--text-muted); font-size: 0.95rem;">Researched and prototyped user verification systems, analyzing the implementation of free SMS OTP services and the generation of custom backend APIs.</p>
+                </div>
+
+                <div class="tilt-card hover-target">
+                    <h3>Digital Content Creation</h3>
+                    <p style="margin: 10px 0; color: var(--text-muted); font-size: 0.95rem;">Scripting and editing educational and historical YouTube videos (e.g., Suez Canal 1967 analysis, D.El.Ed exam breakdowns), combining visual storytelling with data.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title reveal">Let's Connect</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 50px;" class="reveal">
+                <div style="flex: 1; min-width: 300px;" class="timeline-content hover-target">
+                    <h3 style="margin-bottom: 20px;">Contact Information</h3>
+                    <p style="margin-bottom: 15px;"><strong>Location:</strong> Kolhapur, Maharashtra, India</p>
+                    <p style="margin-bottom: 15px;"><strong>Phone:</strong> <a href="tel:+919604007898" style="color: var(--accent-color);">+91 9604007898</a></p>
+                    <p style="margin-bottom: 15px;"><strong>Email:</strong> <a href="mailto:powarmandar44@gmail.com" style="color: var(--accent-color);">powarmandar44@gmail.com</a></p>
+                    <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/mandar-powar-0076b926b/" target="_blank" style="color: var(--accent-color);">Mandar Powar</a></p>
+                </div>
+                <div style="flex: 1; min-width: 300px;">
+                    <form onsubmit="event.preventDefault();">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <textarea rows="4" placeholder="Your Message" required></textarea>
+                        <div class="btn-wrapper" style="padding: 0;"><button type="submit" class="btn magnetic-btn">Send Transmission</button></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Mandar Powar. All Rights Reserved. Engineered with precision.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. CANVAS PARTICLE NETWORK
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, particles;
+
+        function initCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            particles = [];
+            const particleCount = window.innerWidth < 768 ? 30 : 80; 
+            for(let i=0; i<particleCount; i++) {
+                particles.push({
+                    x: Math.random() * width, y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5,
+                    radius: Math.random() * 2
+                });
+            }
+        }
+
+        let mouse = { x: null, y: null };
+        window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+        window.addEventListener('resize', initCanvas);
+
+        function animateCanvas() {
+            requestAnimationFrame(animateCanvas);
+            ctx.clearRect(0, 0, width, height);
+            
+            ctx.fillStyle = '#00d4ff'; ctx.strokeStyle = 'rgba(0, 212, 255, 0.1)';
+            
+            particles.forEach((p, index) => {
+                p.x += p.vx; p.y += p.vy;
+                if(p.x < 0 || p.x > width) p.vx *= -1;
+                if(p.y < 0 || p.y > height) p.vy *= -1;
+                
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2); ctx.fill();
+
+                for(let j = index + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    if(dist < 100) {
+                        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+                    }
+                }
+                if(mouse.x) {
+                    const mouseDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+                    if(mouseDist < 150) {
+                        ctx.strokeStyle = `rgba(0, 212, 255, ${1 - mouseDist/150})`;
+                        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+                        ctx.strokeStyle = 'rgba(0, 212, 255, 0.1)'; 
+                    }
+                }
+            });
+        }
+        initCanvas(); animateCanvas();
+
+        // 2. CUSTOM CURSOR
+        const cursorDot = document.getElementById('cursor-dot');
+        const cursorOutline = document.getElementById('cursor-outline');
+        if (window.innerWidth > 768) {
+            window.addEventListener('mousemove', e => {
+                cursorDot.style.left = `${e.clientX}px`; cursorDot.style.top = `${e.clientY}px`;
+                cursorOutline.animate({ left: `${e.clientX}px`, top: `${e.clientY}px` }, { duration: 150, fill: "forwards" });
+            });
+            document.querySelectorAll('.hover-target').forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursorOutline.style.width = '60px'; cursorOutline.style.height = '60px';
+                    cursorOutline.style.backgroundColor = 'rgba(0, 212, 255, 0.1)'; cursorDot.style.transform = 'translate(-50%, -50%) scale(2)';
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursorOutline.style.width = '40px'; cursorOutline.style.height = '40px';
+                    cursorOutline.style.backgroundColor = 'transparent'; cursorDot.style.transform = 'translate(-50%, -50%) scale(1)';
+                });
+            });
+        }
+
+        // 3. MAGNETIC BUTTONS
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+            const wrapper = btn.parentElement;
+            wrapper.addEventListener('mousemove', e => {
+                const rect = wrapper.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = `translate(${x * 0.4}px, ${y * 0.4}px)`;
+            });
+            wrapper.addEventListener('mouseleave', () => btn.style.transform = `translate(0px, 0px)`);
+        });
+
+        // 4. 3D GLASS TILT
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left; const y = e.clientY - rect.top;
+                const centerX = rect.width / 2; const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -10; 
+                const rotateY = ((x - centerX) / centerX) * 10;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                card.style.animation = 'none'; 
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+                card.style.animation = 'float 6s ease-in-out infinite'; 
+            });
+        });
+
+        // 5. SCRAMBLE TEXT
+        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*";
+        const scrambleText = document.getElementById('scramble-text');
+        let interval = null;
+        function runScramble() {
+            let iteration = 0; clearInterval(interval);
+            interval = setInterval(() => {
+                scrambleText.innerText = scrambleText.innerText.split("")
+                    .map((letter, index) => {
+                        if(index < iteration) return scrambleText.dataset.value[index];
+                        return letters[Math.floor(Math.random() * 26)];
+                    }).join("");
+                if(iteration >= scrambleText.dataset.value.length) clearInterval(interval);
+                iteration += 1 / 2; 
+            }, 30);
+        }
+        window.addEventListener('load', runScramble);
+        scrambleText.addEventListener('mouseenter', runScramble);
+
+        // 6. SCROLL REVEAL & SKILL BARS
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    if(entry.target.classList.contains('skills-container')) {
+                        document.querySelectorAll('.skill-bar-fill').forEach(bar => bar.style.width = bar.dataset.width);
+                    }
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    </script>
+</body>
+</html>
